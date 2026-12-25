@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Home dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#8fd6f5;--ink:#23304a;--soft:#4d5a73;--low:#0a7350;--mid:#8f5600;--high:#c4321a;--line:#23304a26;
+--c1:#ffe07a;--c2:#fff;--c3:#c9f2d0;--c4:#ffd3bd;--c5:#eaf8ff;--c6:#e6dcff;--hill:#6fbf73;--rock:#5fa3bd;--sun:#ffc928;--wall:#fff;--cloud:#fff;--drop:#2f74b8}
+.night{--bg:#1d2b57;--ink:#fff6e3;--soft:#c3cbe6;--low:#86ecb8;--mid:#ffd67d;--high:#ff9d85;--line:#ffffff2b;
+--c1:#4a3f6e;--c2:#2a3a6e;--c3:#1f5560;--c4:#663f5c;--c5:#2f4a80;--c6:#4b3b7c;--hill:#2c5c5a;--rock:#34477f;--sun:#fff1c2;--wall:#d9cfe8;--cloud:#8e9bc9;--drop:#a9c8ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Nunito,"Avenir Next","Segoe UI",sans-serif;font-weight:500;font-variant-numeric:tabular-nums}
+header,main{padding:1.2rem max(1.2rem,2.5vw)}
+header{display:flex;flex-wrap:wrap;gap:.3rem 2rem;align-items:baseline;justify-content:space-between}
+h1,h2,p,ul{margin:0;padding:0}h1{font-size:1.5rem}h2{font-size:1.15rem;margin-bottom:.5rem}
+#clock{font-size:2.6rem;font-weight:600;line-height:1}
+main{display:grid;gap:1.6rem}
+.soft{color:var(--soft)}.low{color:var(--low)}.mid{color:var(--mid)}.high{color:var(--high)}
+#price{font-size:5.5rem;font-weight:650;line-height:1}#price small{font-size:1.4rem;font-weight:500}
+#verdict{font-size:1.5rem;font-weight:600;margin:.4rem 0}
+#runh{margin-top:1rem}#runs li{display:block}#runs b{display:block;text-align:left;font-size:1.2rem;line-height:1.25}
+#runs li>span:first-child{font-weight:600}.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.2rem 0}.opts span{display:block;font-size:.9rem;line-height:1.25}#outlook{display:grid;gap:1.3rem}#bike{display:grid;gap:1.2rem}#bike span,#bike b{display:block;line-height:1.3}#bike b{font-size:1.4rem}
+.meter{display:flex;gap:4px;margin:.2rem 0 .4rem}.meter i{flex:1;height:.6rem;border-radius:3px;background:currentColor}.meter .off{color:var(--line)}#outlook span,#outlook b{display:block;line-height:1.3}#outlook b{font-size:1.5rem}
+.day{margin-bottom:1rem}.bars{display:flex;gap:2px;height:7.5rem;align-items:flex-end}
+.bars i{flex:1;background:currentColor;border-radius:3px 3px 0 0}.bars i.past{opacity:.3}.bars i.now{outline:3px solid var(--ink)}
+.axis{display:flex;justify-content:space-between;color:var(--soft);font-size:.85rem;border-top:1px solid var(--soft);padding-top:.2rem}
+#lower{display:grid;gap:1.8rem;padding:1.5rem max(1.2rem,2.5vw)}
+li{list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line)}
+li b{text-align:right;font-weight:600}
+.head{font-size:1.4rem;font-weight:600;line-height:1.2;margin-bottom:.2rem}.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin:.5rem 0 .2rem}.week span,.week b{display:block;line-height:1.3}.week span{font-size:.9rem}#gas .soft{font-size:.9rem}
+#status{font-size:.85rem;padding:.6rem max(1.2rem,2.5vw);color:var(--soft)}
+@media(min-width:900px){html{font-size:min(1.02vw,1.72vh)}body{font-size:1rem;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto auto}
+main{padding-block:0;grid-template-columns:3fr 7fr;align-items:center;gap:3rem}#lower{grid-template-columns:3fr 4.6fr 2.3fr;gap:3rem}#outlook{grid-template-columns:repeat(5,minmax(0,1fr))}#bike{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}.day{margin-bottom:.7rem}.bars{height:5.6rem}body:has(#alerts p) .bars{height:4.6rem}}
+h1,h2,b,.head,#clock,#price,#verdict{font-weight:900!important}
+main>section,main>div>section,#lower>section{border-radius:1.4rem;padding:1rem 1.3rem;background:var(--c2)}
+main>section{background:var(--c1)}main>div{display:grid;gap:1rem}main>div>section:last-child{background:var(--c3)}
+#lower>section{background:var(--c4)}#lower>section:nth-child(2){background:var(--c5)}#lower>section:last-child{background:var(--c6)}
+#runs li:last-child{border:0}body:not(.night) :is(.bars,.meter) .low{color:#2fbf7f}body:not(.night) :is(.bars,.meter) .mid{color:#ffb52e}body:not(.night) :is(.bars,.meter) .high{color:#ff6b4a}
+.bars i{border-radius:.45rem .45rem 0 0}.meter i{border-radius:1rem}
+#alerts{order:4;flex:1 0 100%;display:grid;gap:.4rem;padding-bottom:.6rem}#alerts:empty{display:none}
+#alerts p{border-radius:1rem;padding:.45rem 1.1rem;color:#23304a;font-weight:700}#alerts .yellow{background:#ffd21f}#alerts .orange{background:#ff9a3d}#alerts .red{background:#c4231a;color:#fff}
+header:has(#alerts p) #scene{height:3rem}#allergy p{line-height:1.3;margin-bottom:.3rem}#allergy .soft{font-size:.9rem}
+header{position:relative;padding-block:.8rem 0}#scene{flex:1 1 20rem;height:6.6rem;align-self:end;display:block}
+.scarf,.clouds,.drops,.flakes,.mist,.bolt{display:none}.cold .scarf,.cloudy .clouds,.partly .clouds,.rain .drops,.snow .flakes,.fog .mist,.storm .bolt{display:inline}
+.partly .clouds path:not(.c1){display:none}.cloudy .sun{opacity:.45}#scene.snow{--hill:#f4faff}.night #scene.snow{--hill:#b9c6e6}
+.drops path,.flakes circle{animation:fall linear infinite}@keyframes fall{to{transform:translateY(135px)}}
+.bolt{animation:flash 4s steps(1) infinite}@keyframes flash{0%,100%{opacity:1}55%{opacity:.15}60%{opacity:1}65%{opacity:.15}72%{opacity:1}}
+#scene{--a:2deg;--s:4s}#scene.breezy{--a:9deg;--s:1.8s}#scene.windy{--a:24deg;--s:.7s}
+.wash{transform-box:fill-box;transform-origin:top;animation:sway var(--s) ease-in-out infinite alternate}.wash:nth-child(even){animation-delay:-1.7s}
+@keyframes sway{from{transform:skewX(calc(var(--a)*-.3))}to{transform:skewX(calc(var(--a)*-1.3))}}
+@media(prefers-reduced-motion:reduce){.wash,.bolt,.drops path,.flakes circle{animation:none}.drops path:nth-child(odd),.flakes circle:nth-child(odd){transform:translateY(60px)}.drops path:nth-child(even),.flakes circle:nth-child(even){transform:translateY(95px)}}
+@media(max-width:899px){#scene{order:3;flex-basis:100%}main,#lower{padding-block:0 1rem;gap:1rem}}
+@media(min-width:900px){html{font-size:min(.96vw,1.6vh)}main{align-items:stretch;gap:1rem;padding-bottom:1rem}main>div{grid-template-rows:1fr auto}#lower{gap:1rem;padding-block:0}#status{padding-block:.5rem}}
+</style></head><body>
+<header><div><h1 id="place"></h1><p class="soft" id="weather">Loading weather</p></div><svg id="scene" viewBox="0 0 900 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<circle class="sun" cx="120" cy="38" r="26" fill="var(--sun)"/>
+<path d="M150 110V72q8-22 18-8q6-26 20-10q8-30 22-8q10-24 22 2q10-20 20 6q12-16 20 10q12-8 18 14l14 32z" fill="var(--rock)"/>
+<path d="M0 110q120-42 300-20t330-8q150-8 270 28z" fill="var(--hill)"/>
+<path d="M352 48h70v48h-70z" fill="var(--wall)"/><path d="M342 50l45-30l45 30z" fill="#e8674a"/><path d="M379 70h16v26h-16z" fill="#3f7fb5"/><path d="M360 58h12v12h-12zM402 58h12v12h-12z" fill="var(--sun)"/>
+<path d="M426 44Q520 60 620 44M620 40v56" fill="none" stroke="#6b4a35" stroke-width="3"/>
+<g><path class="wash" d="M448 48l10 2h8l10-1l8 9l-7 6l-3-3v20h-24v-20l-3 3l-7-6z" fill="#ff7a59"/><path class="wash" d="M498 52h22v32h-8l-3-20l-3 20h-8z" fill="#3b62b3"/><path class="wash" d="M534 52h30v24h-30z" fill="#ffd34d"/><path class="wash" d="M578 50h9v16l7 5q-2 6-8 4l-8-6z" fill="#fff"/><path class="wash" d="M597 48h9v16l7 5q-2 6-8 4l-8-6z" fill="#fff"/></g>
+<g fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="700" cy="84" r="16"/><circle cx="752" cy="84" r="16"/><path d="M700 84l14-26h27l-19 26h-22M722 84l-10-32M706 52h12M752 84l-13-34h9" stroke="#e23f2b"/></g>
+<g class="scarf"><path d="M733 52h13v8h-13z" fill="#7b4fc9"/><path d="M745 53q12-5 20 1t16 0v8q-9 5-17 0t-19 0z" fill="#9468e0"/></g>
+<g class="clouds" fill="var(--cloud)"><path class="c1" d="M108 62a13 13 0 0 1 4-25a20 20 0 0 1 38-4a15 15 0 0 1 14 29z"/><path d="M262 42a10 10 0 0 1 3-20a16 16 0 0 1 30-3a12 12 0 0 1 11 23z"/><path d="M500 34a10 10 0 0 1 3-20a16 16 0 0 1 30-3a12 12 0 0 1 11 23z"/><path d="M806 46a12 12 0 0 1 4-23a18 18 0 0 1 35-4a14 14 0 0 1 12 27z"/></g>
+<path class="bolt" d="M835 44l-13 22h9l-6 20l19-26h-10l8-16z" fill="#ffd21f"/>
+<g class="drops" stroke="var(--drop)" stroke-width="2.5" stroke-linecap="round"></g><g class="flakes" fill="#fff" stroke="var(--drop)" stroke-width=".6"></g>
+<g class="mist" stroke="var(--cloud)" stroke-width="11" stroke-linecap="round" opacity=".75"><path d="M40 62h330M430 74h380M180 90h420M660 50h180"/></g>
+</svg><div><span id="clock"></span> <span class="soft" id="date"></span></div><div id="alerts" role="status"></div></header>
+<main>
+<section><h2>Electricity now</h2><p id="price">–</p><p id="verdict">Loading prices</p><p class="soft" id="range"></p><h2 id="runh">When to switch on</h2><ul id="runs"></ul></section>
+<div><section id="days"></section><section><h2>Biking</h2><div id="bike"></div></section></div>
+</main>
+<div id="lower">
+<section><h2 id="heath">Heating</h2><div id="gas"></div></section>
+<section><h2>Drying clothes outside</h2><div id="outlook"></div></section>
+<section><h2>Allergies</h2><div id="allergy"></div></section>
+</div>
+<p id="status"></p>
+<script src="config.js"></script><script src="drying.js"></script><script src="heating.js"></script><script src="bike.js"></script><script src="scene.js"></script><script src="allergy.js"></script><script src="alerts.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id), TZ='Europe/Madrid', H=36e5;
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const fmt=(t,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,...o}).format(t);
+const day=t=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(t);
+const hm=t=>fmt(t,{hour:'2-digit',minute:'2-digit'});
+const nextDay=d=>new Date(Date.parse(d+'T12:00:00Z')+24*H).toISOString().slice(0,10);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const cents=v=>(v/10).toFixed(1); // EUR/MWh to cents/kWh
+let prices=store.get('prices')||[], updated=store.get('updated'), failed=false, wx=[], scene=[], air=[], official=null;
+const hourOf=t=>+fmt(t,{hour:'2-digit',hourCycle:'h23'});
+
+async function json(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()}
+async function loadPrices(){
+  const today=day(Date.now());
+  const get=async d=>{const j=await json(`https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real?start_date=${d}T00:00&end_date=${d}T23:59&time_trunc=hour`);
+    const s=(j.included||[]).find(x=>x.id==='1001');if(!s)throw Error('no PVPC');
+    return s.attributes.values.map(v=>({t:Date.parse(v.datetime),v:+v.value})).filter(p=>day(p.t)===d)};
+  const [a,b]=await Promise.allSettled([get(today),get(nextDay(today))]);
+  failed=a.status==='rejected';
+  const keep=d=>prices.filter(p=>day(p.t)===d);
+  prices=[...(failed?keep(today):a.value),...(b.status==='rejected'?keep(nextDay(today)):b.value)];
+  if(!failed){updated=Date.now();store.set('prices',prices);store.set('updated',updated)}
+  draw();
+}
+async function loadWeather(){
+  try{const p=CONFIG.place,w=await json(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m&hourly=temperature_2m,apparent_temperature,wind_gusts_10m,weather_code,et0_fao_evapotranspiration,precipitation_probability,precipitation,wind_speed_10m,shortwave_radiation,is_day&timeformat=unixtime&daily=precipitation_probability_max&timezone=Europe%2FMadrid&forecast_days=6`),r=Math.round,d=w.daily;
+    scene=sceneFor(w.current);tick();
+    const h=w.hourly; // sums cover the hour before each timestamp, so shift back one hour
+    wx=h.time.map((t,i)=>({t:t*1000-H,temp:h.temperature_2m[i-1],feels:h.apparent_temperature[i-1],gust:h.wind_gusts_10m[i]||0,codes:[h.weather_code[i-1],h.weather_code[i]],evap:h.et0_fao_evapotranspiration[i]||0,rainP:h.precipitation_probability[i]||0,rain:h.precipitation[i]||0,wind:h.wind_speed_10m[i-1]||0,sun:h.shortwave_radiation[i]||0,day:!!h.is_day[i]})).slice(1);
+    const tm=nextDay(day(Date.now())),tt=wx.filter(x=>day(x.t)===tm).map(x=>x.temp);
+    $('weather').textContent=`${r(w.current.temperature_2m)}° now. Tomorrow ${r(Math.min(...tt))}° to ${r(Math.max(...tt))}°, ${d.precipitation_probability_max[1]}% chance of rain`;
+    draw();
+  }catch{$('weather').textContent='Weather unavailable'}
+}
+async function loadAir(){
+  try{const p=CONFIG.place,h=(await json(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.lat}&longitude=${p.lon}&hourly=${Object.keys(POLLEN).map(k=>k+'_pollen').join(',')},european_aqi,dust&timeformat=unixtime&timezone=Europe%2FMadrid&forecast_days=4`)).hourly;
+    air=h.time.map((t,i)=>({t:t*1000,aqi:h.european_aqi[i],dust:h.dust[i],...Object.fromEntries(Object.keys(POLLEN).map(k=>[k,h[k+'_pollen'][i]]))}));
+  }catch{air=[]}draw();
+}
+async function loadWarnings(){
+  try{if(!location.protocol.startsWith('http'))throw 0;
+    const w=await json('warnings.json?zone='+CONFIG.place.warningZone);
+    if(Date.now()-Date.parse(w.at)>4*H)throw 0; // too old to trust
+    official=w.warnings.map(w=>({...w,from:Date.parse(w.from),to:Date.parse(w.to)}))}
+  catch{official=null}draw();
+}
+function draw(){
+  const now=Date.now(),today=day(now),tom=nextDay(today);
+  const e=CONFIG.electricity,eTax=(1+e.tax)*(1+CONFIG.vat);
+  const shown=prices.filter(p=>[today,tom].includes(day(p.t))).map(p=>({t:p.t,v:p.v*eTax})),sorted=shown.map(p=>p.v).sort((a,b)=>a-b);
+  const q=f=>sorted[Math.floor(sorted.length*f)],tier=v=>v<q(1/3)?'low':v<q(2/3)?'mid':'high';
+  const cur=shown.find(p=>now>=p.t&&now<p.t+H);
+  $('price').replaceChildren(cur?cents(cur.v):'–',el('small',' c/kWh'));
+  $('price').className=cur?tier(cur.v):'';
+  $('verdict').textContent=cur?{low:'Cheap! Go for it',mid:'So-so price',high:'Pricey! Let the laundry wait'}[tier(cur.v)]:'No price available';
+  $('range').textContent=(sorted.length?`Range ${cents(sorted[0])} to ${cents(sorted.at(-1))} c `:'')+`with taxes. ${e.supplier} PVPC, ${e.contractedKw} kW${e.provisional?' (provisional)':''}: about €${(e.powerPerKwYear*e.contractedKw/12*eTax).toFixed(2)} a month fixed.`;
+  const max=Math.max(1,...sorted);
+  $('days').replaceChildren(...[[today,'Today'],[tom,'Tomorrow']].map(([d,n])=>{
+    const box=el('div',null,'day'),ps=shown.filter(p=>day(p.t)===d);box.append(el('h2',n));
+    if(!ps.length){box.append(el('p',n==='Tomorrow'?'Prices usually appear after about 20:30.':'Prices unavailable.','soft'));return box}
+    const bars=el('div',null,'bars');bars.setAttribute('role','img');
+    const lo=ps.reduce((a,b)=>b.v<a.v?b:a),hi=ps.reduce((a,b)=>b.v>a.v?b:a);
+    const sum=`cheapest at ${hm(lo.t)} (${cents(lo.v)} c), dearest at ${hm(hi.t)} (${cents(hi.v)} c)`;
+    box.firstChild.textContent=`${n}: ${sum}`;bars.setAttribute('aria-label',sum);
+    ps.forEach(p=>{const i=el('i',null,tier(p.v)+(p.t+H<=now?' past':p===cur?' now':''));i.style.height=Math.max(2,p.v/max*100)+'%';i.title=`${hm(p.t)}: ${cents(p.v)} c/kWh`;bars.append(i)});
+    const ax=el('div',null,'axis');['00:00','06:00','12:00','18:00','24:00'].forEach(t=>ax.append(el('span',t)));
+    box.append(bars,ax);return box}));
+  const ahead=shown.filter(p=>p.t+H>now);
+  $('runs').replaceChildren(...CONFIG.appliances.map(a=>{
+    const l=el('li'),c=v=>Math.round(v/10*a.kwh)+' c',wins=[];l.append(el('span',a.name));
+    for(let i=0;i+a.hours<=ahead.length;i++){const w=ahead.slice(i,i+a.hours);if(w.at(-1).t-w[0].t===(a.hours-1)*H)wins.push({t:w[0].t,avg:w.reduce((s,p)=>s+p.v,0)/a.hours})}
+    if(!wins.length){l.append(el('b','Waiting for prices','soft'));return l}
+    const cheap=wins.reduce((x,y)=>y.avg<x.avg?y:x),worst=wins.reduce((x,y)=>y.avg>x.avg?y:x);
+    let rec=cheap,note='';
+    if(a.lineDry){
+      if(!wx.length)note='No weather forecast, so this is the cheapest time';
+      else{const p=planWash(ahead,wx,a,CONFIG.dryingNeed,now,hourOf,4);
+        if(p){rec=p;const hs=wx.filter(x=>x.t>=p.hang&&x.t<p.dry),m=k=>hs.reduce((s,x)=>s+x[k],0)/hs.length;
+          note=`Hang out at ${hm(p.hang)}, dry by about ${hm(p.dry)}. ${m('sun')>250?'Sunny':m('sun')>100?'Some sun':'Little sun'}, wind ${Math.round(m('wind'))} km/h`}
+        else note='No good outdoor drying slot yet, so dry indoors';
+        if(p&&allergyDay(air.filter(x=>day(x.t)===day(p.hang)),CONFIG.allergies).level===3)note='High pollen: dry this one indoors'}}
+    const g=el('div',null,'opts');
+    [['Recommended',rec,'low'],['Cheapest',cheap,'mid'],['Worst',worst,'high']].forEach(([n,o,k])=>{const d=el('div');
+      d.append(el('span',n,'soft'),el('b',o.t<=now?'Now':`${fmt(o.t,{weekday:'short'})} ${hm(o.t)}`,k),el('span',`about ${c(o.avg)}`));g.append(d)});
+    l.append(g);if(note)l.append(el('span',note,'soft'));return l}));
+  const ds=[...new Set(wx.map(x=>day(x.t)))].filter(d=>d>today||d===today&&hourOf(now)<15).slice(0,5);
+  $('outlook').replaceChildren(...ds.map(d=>{
+    const v=dayDrying(wx.filter(x=>day(x.t)===d&&x.t+H>now),CONFIG.dryingNeed,hourOf),b=el('div'),m=el('div',null,'meter'),r=v.rain;
+    const c=['high','mid','low','low'][v.level-1];
+    m.setAttribute('role','img');m.setAttribute('aria-label',`${v.level} out of 4`);
+    for(let i=1;i<=4;i++)m.append(el('i',null,i<=v.level?c:'off'));
+    const rain=!r?'No rain expected':r.atStart&&r.atEnd?'Rain likely on and off all day':r.atStart?`Rain likely until ${hm(r.to)}`:r.atEnd?`Rain likely from ${hm(r.from)}`:`Rain likely ${hm(r.from)} to ${hm(r.to)}`;
+    b.append(el('span',d===today?'Today':fmt(Date.parse(d+'T12:00Z'),{weekday:'long'}),'soft'),el('b',v.label,c),m,
+      el('span',v.hrs?`Dries in about ${v.hrs} h`:'Will not dry outside'));
+    if(v.hrs)b.append(el('span',v.first===v.last?`Hang out at ${hm(v.last)}`:`Hang out ${hm(v.first)} to ${hm(v.last)}`));
+    b.append(el('span',rain,r?'high':'soft'));return b}));
+  const g=CONFIG.gas,gKwh=(g.perKwh+g.tax)*(1+CONFIG.vat),old=today>g.validUntil,price=el('p',old?'Gas rate has expired: update config.js':`${g.supplier} ${g.tariff}${g.provisional?' (provisional)':''}: ${(gKwh*100).toFixed(1)} c/kWh plus €${(g.fixedPerMonth*(1+CONFIG.vat)).toFixed(2)} a month`,old?'high':'soft');
+  if(!wx.length)$('gas').replaceChildren(el('p','Waiting for the forecast'),price);
+  else{
+    const o=heatingOutlook(wx,now,hourOf,day),deg=v=>Math.round(v)+'°',box=el('div',null,'week');
+    const days=[...new Set(wx.map(x=>day(x.t)))].filter(d=>d>today).slice(0,5).map(d=>{const hs=wx.filter(x=>day(x.t)===d),ts=hs.map(x=>x.temp);return{d,lo:Math.min(...ts),hi:Math.max(...ts),eur:gasKwh(hs,g)*gKwh}});
+    const top=Math.max(...days.map(x=>x.eur));
+    days.forEach(x=>{const c=el('div');c.append(el('span',fmt(Date.parse(x.d+'T12:00Z'),{weekday:'short'}),'soft'),el('b','€'+x.eur.toFixed(2),x.eur===top&&top>Math.min(...days.map(y=>y.eur))+.05?'high':''),el('span',`${deg(x.lo)} to ${deg(x.hi)}`));box.append(c)});
+    const head=o.need===null?'No evening forecast':['No heating needed','Maybe a little heating','Heating likely'][o.need]+' '+o.evening;
+    const cp=coolPlan(wx,now,hourOf,day);$('heath').textContent=cp?'Keeping cool':'Heating';
+    const parts=[cp?el('p',`Up to ${deg(cp.max)} ${cp.dayName}`,'head high'):el('p',head,'head '+(['low','mid','high'][o.need]||''))];
+    if(cp)parts.push(el('p',`Close blinds and windows from ${hm(cp.close)}. Open up from ${hm(cp.open)}${cp.low==null?'':cp.low>=20?`, though the night stays warm (${deg(cp.low)})`:` to cool the flat (down to ${deg(cp.low)})`}.`));
+    else if(o.air)parts.push(el('p',`${o.need&&o.sunny&&o.air.temp>=15?`Sunny and up to ${deg(o.air.temp)} ${o.dayName}, so you may not need it by day. `:''}Best time to air the flat: ${o.dayName} around ${hm(o.air.t)} (${deg(o.air.temp)}).`));
+    parts.push(box,el('p',`Rough gas cost per day, about €${days.reduce((a,x)=>a+x.eur,0).toFixed(2)} in total, with taxes`,'soft'),price);
+    $('gas').replaceChildren(...parts);
+  }
+  const B=CONFIG.bike,at=(d,t)=>wx.find(x=>day(x.t)===d&&hourOf(x.t)===parseInt(t));
+  const rideDays=[...new Set(wx.map(x=>day(x.t)))].filter(d=>B.weekdays.includes(new Date(d+'T12:00Z').getUTCDay())&&!B.daysOff.includes(d))
+    .map(d=>({d,trips:[['Morning',B.there],['Afternoon',B.back]].map(([t,c])=>({t,h:at(d,c)})).filter(x=>x.h&&x.h.t+H>now)})).filter(x=>x.trips.length).slice(0,3);
+  $('bike').replaceChildren(...rideDays.map(({d,trips})=>{
+    const b=el('div'),cs=trips.map(({h})=>rideCheck(h,wx.filter(x=>x.t<h.t&&x.t>=h.t-3*H))),lv=Math.max(...cs.map(c=>c.level)),k=['low','mid','high'][lv];
+    b.append(el('span',d===today?'Today':d===tom?'Tomorrow':fmt(Date.parse(d+'T12:00Z'),{weekday:'long'}),'soft'),el('b',['Hop on!','Ride with care','Leave the bike at home'][lv],k));
+    trips.forEach(({t,h},i)=>{const p=el('span',`${t}: feels like ${Math.round(h.feels)}°, wind ${Math.round(h.wind)} km/h`);b.append(p);if(cs[i].why.length)b.append(el('span',cs[i].why.join(', ').replace(/^./,c=>c.toUpperCase()),['low','mid','high'][cs[i].level]))});
+    const w=whatToWear(trips.map(x=>x.h)).join(', ');b.append(el('span',w[0].toUpperCase()+w.slice(1),'soft'));return b}));
+  if(!rideDays.length)$('bike').replaceChildren(el('p',wx.length?'No rides in the forecast':'Waiting for the forecast','soft'));
+  const when=t=>`${day(t)===today?'today':day(t)===tom?'tomorrow':fmt(t,{weekday:'long'})} ${hm(t)}`;
+  $('alerts').replaceChildren(...(official?official.filter(w=>w.to>now):headsUps(wx,now)).slice(0,3).map(w=>el('p',
+    `${official?`${w.level[0].toUpperCase()+w.level.slice(1)} warning, ${w.kind.toLowerCase()}`:`Heads-up: ${w.text.toLowerCase()}`}: ${w.from<=now?'now':'from '+when(w.from)} until ${when(w.to)}.${official&&w.text?' '+w.text.split(/\.\s/)[0].replace(/\.$/,'')+'.':''}`,w.level)));
+  const as=[...new Set(air.map(x=>day(x.t)))].filter(d=>d>=today&&(d>today||hourOf(now)<20)).slice(0,3).map(d=>({d,...allergyDay(air.filter(x=>day(x.t)===d),CONFIG.allergies)}));
+  if(!as.length)$('allergy').replaceChildren(el('p','Pollen forecast unavailable','soft'));
+  else{const a=as[0],names=['None','Low','Moderate','High'],ks=['low','low','mid','high'],nm=a.d===today?'today':'tomorrow',ps=[el('p',(a.level?names[a.level]+' pollen ':'No tracked pollen ')+nm,'head '+ks[a.level])];
+    if(a.found.length)ps.push(el('p',a.found.map(f=>`${f.k[0].toUpperCase()+f.k.slice(1)}: ${names[f.level].toLowerCase()}`).join(', ')));
+    if(a.level>1)ps.push(el('p','Dry clothes indoors and keep windows shut by day'));
+    ps.push(el('p',`Air quality: ${a.aqi<=20?'good':a.aqi<=40?'fair':a.aqi<=60?'moderate':a.aqi<=80?'poor':'very poor'}${a.dust>=50?', with Saharan dust':''}`,a.aqi>60?'high':''));
+    if(as.length>1)ps.push(el('p','Next: '+as.slice(1).map(x=>`${fmt(Date.parse(x.d+'T12:00Z'),{weekday:'short'})} ${names[x.level].toLowerCase()}`).join(', ')));
+    const miss=missingNow(+today.slice(5,7));if(miss.length)ps.push(el('p',`In season but not in this forecast: ${miss.join(', ').toLowerCase()}`,'soft'));
+    $('allergy').replaceChildren(...ps)}
+  $('status').textContent=(official?'':'Official warnings unavailable, using the forecast instead. ')+(failed?'Could not refresh prices, showing the last saved ones. ':'')+(updated?`Prices updated ${fmt(updated,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}. `:'')+'Sources: Red Eléctrica, BOE, Open-Meteo, Copernicus (pollen)'+(official?', AEMET via MeteoAlarm':'')+'. Appliance, drying, heating and cooling figures are estimates.';
+}
+const tick=()=>{const hr=hourOf(Date.now()),look=location.hash.slice(1).split('-').filter(Boolean); // e.g. #day-rain-windy to preview
+  const cls=(look.includes('day')?false:look.includes('night')||hr>=20||hr<7)?'night':'',sky=look.filter(x=>x!=='day'&&x!=='night');
+  document.body.className=cls;$('scene').setAttribute('class',(sky.length?sky:scene).join(' '));const n=Date.now();$('clock').textContent=hm(n);$('date').textContent=fmt(n,{weekday:'long',day:'numeric',month:'long'})};
+fillSky($('scene'));
+$('place').textContent=CONFIG.place.name;
+tick();draw();loadPrices();loadWeather();loadAir();loadWarnings();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();loadPrices();loadWeather();loadAir();loadWarnings()}});
+setInterval(tick,1000);setInterval(draw,6e4);setInterval(loadPrices,15*6e4);setInterval(loadWeather,30*6e4);setInterval(loadAir,60*6e4);setInterval(loadWarnings,10*6e4);
+}
+</script></body></html>

@@ -1,0 +1,25 @@
+# Publishes the dashboard and refreshes official weather warnings, with no computer needed at home
+name: Deploy
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: "7,37 * * * *" }]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write, actions: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir site && cp index.html *.js site/
+          # If the feed is down, publish without it: the page then falls back to the forecast
+          python3 serve.py --write site/warnings.json ES180 || echo "warnings feed unavailable"
+      # GitHub pauses schedules after 60 quiet days; re-enabling resets that
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/enable" || true
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: d
+        uses: actions/deploy-pages@v4
