@@ -39,6 +39,7 @@ main>section{background:var(--c1)}main>div{display:grid;gap:1rem}main>div>sectio
 #alerts{order:4;flex:1 0 100%;display:grid;gap:.4rem;padding-bottom:.6rem}#alerts:empty{display:none}
 #alerts p{border-radius:1rem;padding:.45rem 1.1rem;color:#23304a;font-weight:700}#alerts .yellow{background:#ffd21f}#alerts .orange{background:#ff9a3d}#alerts .red{background:#c4231a;color:#fff}
 header:has(#alerts p) #scene{height:3rem}#allergy p{line-height:1.3;margin-bottom:.3rem}#allergy .soft{font-size:.9rem}
+#lang{font:700 .95rem Nunito,sans-serif;color:var(--ink);background:var(--c2);border:0;border-radius:1rem;padding:.35rem .9rem;margin-left:.5rem;cursor:pointer}#lang:focus-visible{outline:3px solid var(--ink)}@media(max-width:899px){#lang{min-height:44px}}
 header{position:relative;padding-block:.8rem 0}#scene{flex:1 1 20rem;height:6.6rem;align-self:end;display:block}
 .scarf,.clouds,.drops,.flakes,.mist,.bolt{display:none}.cold .scarf,.cloudy .clouds,.partly .clouds,.rain .drops,.snow .flakes,.fog .mist,.storm .bolt{display:inline}
 .partly .clouds path:not(.c1){display:none}.cloudy .sun{opacity:.45}#scene.snow{--hill:#f4faff}.night #scene.snow{--hill:#b9c6e6}
@@ -51,7 +52,7 @@ header{position:relative;padding-block:.8rem 0}#scene{flex:1 1 20rem;height:6.6r
 @media(max-width:899px){#scene{order:3;flex-basis:100%}main,#lower{padding-block:0 1rem;gap:1rem}}
 @media(min-width:900px){html{font-size:min(.96vw,1.6vh)}main{align-items:stretch;gap:1rem;padding-bottom:1rem}main>div{grid-template-rows:1fr auto}#lower{gap:1rem;padding-block:0}#status{padding-block:.5rem}}
 </style></head><body>
-<header><div><h1 id="place"></h1><p class="soft" id="weather">Loading weather</p></div><svg id="scene" viewBox="0 0 900 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<header><div><h1 id="place"></h1><p class="soft" id="weather" data-t>Loading weather</p></div><svg id="scene" viewBox="0 0 900 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
 <circle class="sun" cx="120" cy="38" r="26" fill="var(--sun)"/>
 <path d="M150 110V72q8-22 18-8q6-26 20-10q8-30 22-8q10-24 22 2q10-20 20 6q12-16 20 10q12-8 18 14l14 32z" fill="var(--rock)"/>
 <path d="M0 110q120-42 300-20t330-8q150-8 270 28z" fill="var(--hill)"/>
@@ -64,30 +65,31 @@ header{position:relative;padding-block:.8rem 0}#scene{flex:1 1 20rem;height:6.6r
 <path class="bolt" d="M835 44l-13 22h9l-6 20l19-26h-10l8-16z" fill="#ffd21f"/>
 <g class="drops" stroke="var(--drop)" stroke-width="2.5" stroke-linecap="round"></g><g class="flakes" fill="#fff" stroke="var(--drop)" stroke-width=".6"></g>
 <g class="mist" stroke="var(--cloud)" stroke-width="11" stroke-linecap="round" opacity=".75"><path d="M40 62h330M430 74h380M180 90h420M660 50h180"/></g>
-</svg><div><span id="clock"></span> <span class="soft" id="date"></span></div><div id="alerts" role="status"></div></header>
+</svg><div><span id="clock"></span> <span class="soft" id="date"></span> <button id="lang" type="button"></button></div><div id="alerts" role="status"></div></header>
 <main>
-<section><h2>Electricity now</h2><p id="price">–</p><p id="verdict">Loading prices</p><p class="soft" id="range"></p><h2 id="runh">When to switch on</h2><ul id="runs"></ul></section>
-<div><section id="days"></section><section><h2>Biking</h2><div id="bike"></div></section></div>
+<section><h2 data-t>Electricity now</h2><p id="price">–</p><p id="verdict" data-t>Loading prices</p><p class="soft" id="range"></p><h2 data-t id="runh">When to switch on</h2><ul id="runs"></ul></section>
+<div><section id="days"></section><section><h2 data-t>Biking</h2><div id="bike"></div></section></div>
 </main>
 <div id="lower">
-<section><h2 id="heath">Heating</h2><div id="gas"></div></section>
-<section><h2>Drying clothes outside</h2><div id="outlook"></div></section>
-<section><h2>Allergies</h2><div id="allergy"></div></section>
+<section><h2 data-t id="heath">Heating</h2><div id="gas"></div></section>
+<section><h2 data-t>Drying clothes outside</h2><div id="outlook"></div></section>
+<section><h2 data-t>Allergies</h2><div id="allergy"></div></section>
 </div>
 <p id="status"></p>
-<script src="config.js"></script><script src="drying.js"></script><script src="heating.js"></script><script src="bike.js"></script><script src="scene.js"></script><script src="allergy.js"></script><script src="alerts.js"></script>
+<script src="config.js"></script><script src="drying.js"></script><script src="heating.js"></script><script src="bike.js"></script><script src="scene.js"></script><script src="i18n.js"></script><script src="allergy.js"></script><script src="alerts.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id), TZ='Europe/Madrid', H=36e5;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-const fmt=(t,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,...o}).format(t);
+const fmt=(t,o)=>new Intl.DateTimeFormat(lang==='ca'?'ca-ES':'en-GB',{timeZone:TZ,...o}).format(t);
+const clock=(t,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,...o}).format(t);
 const day=t=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(t);
-const hm=t=>fmt(t,{hour:'2-digit',minute:'2-digit'});
+const hm=t=>clock(t,{hour:'2-digit',minute:'2-digit'});
 const nextDay=d=>new Date(Date.parse(d+'T12:00:00Z')+24*H).toISOString().slice(0,10);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const cents=v=>(v/10).toFixed(1); // EUR/MWh to cents/kWh
+const cents=v=>num(v/10,1); // EUR/MWh to cents/kWh
 let prices=store.get('prices')||[], updated=store.get('updated'), failed=false, wx=[], scene=[], air=[], official=null;
-const hourOf=t=>+fmt(t,{hour:'2-digit',hourCycle:'h23'});
+const hourOf=t=>+clock(t,{hour:'2-digit',hourCycle:'h23'});
 
 async function json(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()}
 async function loadPrices(){
@@ -108,9 +110,9 @@ async function loadWeather(){
     const h=w.hourly; // sums cover the hour before each timestamp, so shift back one hour
     wx=h.time.map((t,i)=>({t:t*1000-H,temp:h.temperature_2m[i-1],feels:h.apparent_temperature[i-1],gust:h.wind_gusts_10m[i]||0,codes:[h.weather_code[i-1],h.weather_code[i]],evap:h.et0_fao_evapotranspiration[i]||0,rainP:h.precipitation_probability[i]||0,rain:h.precipitation[i]||0,wind:h.wind_speed_10m[i-1]||0,sun:h.shortwave_radiation[i]||0,day:!!h.is_day[i]})).slice(1);
     const tm=nextDay(day(Date.now())),tt=wx.filter(x=>day(x.t)===tm).map(x=>x.temp);
-    $('weather').textContent=`${r(w.current.temperature_2m)}° now. Tomorrow ${r(Math.min(...tt))}° to ${r(Math.max(...tt))}°, ${d.precipitation_probability_max[1]}% chance of rain`;
+    $('weather').textContent=L`${r(w.current.temperature_2m)}° now. Tomorrow ${r(Math.min(...tt))}° to ${r(Math.max(...tt))}°, ${d.precipitation_probability_max[1]}% chance of rain`;
     draw();
-  }catch{$('weather').textContent='Weather unavailable'}
+  }catch{$('weather').textContent=T('Weather unavailable')}
 }
 async function loadAir(){
   try{const p=CONFIG.place,h=(await json(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.lat}&longitude=${p.lon}&hourly=${Object.keys(POLLEN).map(k=>k+'_pollen').join(',')},european_aqi,dust&timeformat=unixtime&timezone=Europe%2FMadrid&forecast_days=4`)).hourly;
@@ -132,89 +134,95 @@ function draw(){
   const cur=shown.find(p=>now>=p.t&&now<p.t+H);
   $('price').replaceChildren(cur?cents(cur.v):'–',el('small',' c/kWh'));
   $('price').className=cur?tier(cur.v):'';
-  $('verdict').textContent=cur?{low:'Cheap! Go for it',mid:'So-so price',high:'Pricey! Let the laundry wait'}[tier(cur.v)]:'No price available';
-  $('range').textContent=(sorted.length?`Range ${cents(sorted[0])} to ${cents(sorted.at(-1))} c `:'')+`with taxes. ${e.supplier} PVPC, ${e.contractedKw} kW${e.provisional?' (provisional)':''}: about €${(e.powerPerKwYear*e.contractedKw/12*eTax).toFixed(2)} a month fixed.`;
+  $('verdict').textContent=cur?{low:T('Cheap! Go for it'),mid:T('So-so price'),high:T('Pricey! Let the laundry wait')}[tier(cur.v)]:T('No price available');
+  $('range').textContent=(sorted.length?L`Range ${cents(sorted[0])} to ${cents(sorted.at(-1))} c `:'')+L`with taxes. ${e.supplier} PVPC, ${num(e.contractedKw,1)} kW${e.provisional?T(' (provisional)'):''}: about €${num(e.powerPerKwYear*e.contractedKw/12*eTax,2)} a month fixed.`;
   const max=Math.max(1,...sorted);
   $('days').replaceChildren(...[[today,'Today'],[tom,'Tomorrow']].map(([d,n])=>{
-    const box=el('div',null,'day'),ps=shown.filter(p=>day(p.t)===d);box.append(el('h2',n));
-    if(!ps.length){box.append(el('p',n==='Tomorrow'?'Prices usually appear after about 20:30.':'Prices unavailable.','soft'));return box}
+    const box=el('div',null,'day'),ps=shown.filter(p=>day(p.t)===d);box.append(el('h2',T(n)));
+    if(!ps.length){box.append(el('p',n==='Tomorrow'?T('Prices usually appear after about 20:30.'):T('Prices unavailable.'),'soft'));return box}
     const bars=el('div',null,'bars');bars.setAttribute('role','img');
     const lo=ps.reduce((a,b)=>b.v<a.v?b:a),hi=ps.reduce((a,b)=>b.v>a.v?b:a);
-    const sum=`cheapest at ${hm(lo.t)} (${cents(lo.v)} c), dearest at ${hm(hi.t)} (${cents(hi.v)} c)`;
-    box.firstChild.textContent=`${n}: ${sum}`;bars.setAttribute('aria-label',sum);
+    const sum=L`cheapest at ${hm(lo.t)} (${cents(lo.v)} c), dearest at ${hm(hi.t)} (${cents(hi.v)} c)`;
+    box.firstChild.textContent=`${T(n)}: ${sum}`;bars.setAttribute('aria-label',sum);
     ps.forEach(p=>{const i=el('i',null,tier(p.v)+(p.t+H<=now?' past':p===cur?' now':''));i.style.height=Math.max(2,p.v/max*100)+'%';i.title=`${hm(p.t)}: ${cents(p.v)} c/kWh`;bars.append(i)});
     const ax=el('div',null,'axis');['00:00','06:00','12:00','18:00','24:00'].forEach(t=>ax.append(el('span',t)));
     box.append(bars,ax);return box}));
   const ahead=shown.filter(p=>p.t+H>now);
   $('runs').replaceChildren(...CONFIG.appliances.map(a=>{
-    const l=el('li'),c=v=>Math.round(v/10*a.kwh)+' c',wins=[];l.append(el('span',a.name));
+    const l=el('li'),c=v=>Math.round(v/10*a.kwh)+' c',wins=[];l.append(el('span',T(a.name)));
     for(let i=0;i+a.hours<=ahead.length;i++){const w=ahead.slice(i,i+a.hours);if(w.at(-1).t-w[0].t===(a.hours-1)*H)wins.push({t:w[0].t,avg:w.reduce((s,p)=>s+p.v,0)/a.hours})}
-    if(!wins.length){l.append(el('b','Waiting for prices','soft'));return l}
+    if(!wins.length){l.append(el('b',T('Waiting for prices'),'soft'));return l}
     const cheap=wins.reduce((x,y)=>y.avg<x.avg?y:x),worst=wins.reduce((x,y)=>y.avg>x.avg?y:x);
     let rec=cheap,note='';
     if(a.lineDry){
-      if(!wx.length)note='No weather forecast, so this is the cheapest time';
+      if(!wx.length)note=T('No weather forecast, so this is the cheapest time');
       else{const p=planWash(ahead,wx,a,CONFIG.dryingNeed,now,hourOf,4);
         if(p){rec=p;const hs=wx.filter(x=>x.t>=p.hang&&x.t<p.dry),m=k=>hs.reduce((s,x)=>s+x[k],0)/hs.length;
-          note=`Hang out at ${hm(p.hang)}, dry by about ${hm(p.dry)}. ${m('sun')>250?'Sunny':m('sun')>100?'Some sun':'Little sun'}, wind ${Math.round(m('wind'))} km/h`}
-        else note='No good outdoor drying slot yet, so dry indoors';
-        if(p&&allergyDay(air.filter(x=>day(x.t)===day(p.hang)),CONFIG.allergies).level===3)note='High pollen: dry this one indoors'}}
+          note=L`Hang out at ${hm(p.hang)}, dry by about ${hm(p.dry)}. ${m('sun')>250?T('Sunny'):m('sun')>100?T('Some sun'):T('Little sun')}, wind ${Math.round(m('wind'))} km/h`}
+        else note=T('No good outdoor drying slot yet, so dry indoors');
+        if(p&&allergyDay(air.filter(x=>day(x.t)===day(p.hang)),CONFIG.allergies).level===3)note=T('High pollen: dry this one indoors')}}
     const g=el('div',null,'opts');
     [['Recommended',rec,'low'],['Cheapest',cheap,'mid'],['Worst',worst,'high']].forEach(([n,o,k])=>{const d=el('div');
-      d.append(el('span',n,'soft'),el('b',o.t<=now?'Now':`${fmt(o.t,{weekday:'short'})} ${hm(o.t)}`,k),el('span',`about ${c(o.avg)}`));g.append(d)});
+      d.append(el('span',T(n),'soft'),el('b',o.t<=now?T('Now'):`${capital(fmt(o.t,{weekday:'short'}))} ${hm(o.t)}`,k),el('span',L`about ${c(o.avg)}`));g.append(d)});
     l.append(g);if(note)l.append(el('span',note,'soft'));return l}));
   const ds=[...new Set(wx.map(x=>day(x.t)))].filter(d=>d>today||d===today&&hourOf(now)<15).slice(0,5);
   $('outlook').replaceChildren(...ds.map(d=>{
     const v=dayDrying(wx.filter(x=>day(x.t)===d&&x.t+H>now),CONFIG.dryingNeed,hourOf),b=el('div'),m=el('div',null,'meter'),r=v.rain;
     const c=['high','mid','low','low'][v.level-1];
-    m.setAttribute('role','img');m.setAttribute('aria-label',`${v.level} out of 4`);
+    m.setAttribute('role','img');m.setAttribute('aria-label',L`${v.level} out of 4`);
     for(let i=1;i<=4;i++)m.append(el('i',null,i<=v.level?c:'off'));
-    const rain=!r?'No rain expected':r.atStart&&r.atEnd?'Rain likely on and off all day':r.atStart?`Rain likely until ${hm(r.to)}`:r.atEnd?`Rain likely from ${hm(r.from)}`:`Rain likely ${hm(r.from)} to ${hm(r.to)}`;
-    b.append(el('span',d===today?'Today':fmt(Date.parse(d+'T12:00Z'),{weekday:'long'}),'soft'),el('b',v.label,c),m,
-      el('span',v.hrs?`Dries in about ${v.hrs} h`:'Will not dry outside'));
-    if(v.hrs)b.append(el('span',v.first===v.last?`Hang out at ${hm(v.last)}`:`Hang out ${hm(v.first)} to ${hm(v.last)}`));
+    const rain=!r?T('No rain expected'):r.atStart&&r.atEnd?T('Rain likely on and off all day'):r.atStart?L`Rain likely until ${hm(r.to)}`:r.atEnd?L`Rain likely from ${hm(r.from)}`:L`Rain likely ${hm(r.from)} to ${hm(r.to)}`;
+    b.append(el('span',d===today?T('Today'):capital(fmt(Date.parse(d+'T12:00Z'),{weekday:'long'})),'soft'),el('b',T(v.label),c),m,
+      el('span',v.hrs?L`Dries in about ${v.hrs} h`:T('Will not dry outside')));
+    if(v.hrs)b.append(el('span',v.first===v.last?L`Hang out at ${hm(v.last)}`:L`Hang out ${hm(v.first)} to ${hm(v.last)}`));
     b.append(el('span',rain,r?'high':'soft'));return b}));
-  const g=CONFIG.gas,gKwh=(g.perKwh+g.tax)*(1+CONFIG.vat),old=today>g.validUntil,price=el('p',old?'Gas rate has expired: update config.js':`${g.supplier} ${g.tariff}${g.provisional?' (provisional)':''}: ${(gKwh*100).toFixed(1)} c/kWh plus €${(g.fixedPerMonth*(1+CONFIG.vat)).toFixed(2)} a month`,old?'high':'soft');
-  if(!wx.length)$('gas').replaceChildren(el('p','Waiting for the forecast'),price);
+  const g=CONFIG.gas,gKwh=(g.perKwh+g.tax)*(1+CONFIG.vat),old=today>g.validUntil,price=el('p',old?T('Gas rate has expired: update config.js'):L`${g.supplier} ${g.tariff}${g.provisional?T(' (provisional)'):''}: ${num(gKwh*100,1)} c/kWh plus €${num(g.fixedPerMonth*(1+CONFIG.vat),2)} a month`,old?'high':'soft');
+  if(!wx.length)$('gas').replaceChildren(el('p',T('Waiting for the forecast')),price);
   else{
     const o=heatingOutlook(wx,now,hourOf,day),deg=v=>Math.round(v)+'°',box=el('div',null,'week');
     const days=[...new Set(wx.map(x=>day(x.t)))].filter(d=>d>today).slice(0,5).map(d=>{const hs=wx.filter(x=>day(x.t)===d),ts=hs.map(x=>x.temp);return{d,lo:Math.min(...ts),hi:Math.max(...ts),eur:gasKwh(hs,g)*gKwh}});
     const top=Math.max(...days.map(x=>x.eur));
-    days.forEach(x=>{const c=el('div');c.append(el('span',fmt(Date.parse(x.d+'T12:00Z'),{weekday:'short'}),'soft'),el('b','€'+x.eur.toFixed(2),x.eur===top&&top>Math.min(...days.map(y=>y.eur))+.05?'high':''),el('span',`${deg(x.lo)} to ${deg(x.hi)}`));box.append(c)});
-    const head=o.need===null?'No evening forecast':['No heating needed','Maybe a little heating','Heating likely'][o.need]+' '+o.evening;
-    const cp=coolPlan(wx,now,hourOf,day);$('heath').textContent=cp?'Keeping cool':'Heating';
-    const parts=[cp?el('p',`Up to ${deg(cp.max)} ${cp.dayName}`,'head high'):el('p',head,'head '+(['low','mid','high'][o.need]||''))];
-    if(cp)parts.push(el('p',`Close blinds and windows from ${hm(cp.close)}. Open up from ${hm(cp.open)}${cp.low==null?'':cp.low>=20?`, though the night stays warm (${deg(cp.low)})`:` to cool the flat (down to ${deg(cp.low)})`}.`));
-    else if(o.air)parts.push(el('p',`${o.need&&o.sunny&&o.air.temp>=15?`Sunny and up to ${deg(o.air.temp)} ${o.dayName}, so you may not need it by day. `:''}Best time to air the flat: ${o.dayName} around ${hm(o.air.t)} (${deg(o.air.temp)}).`));
-    parts.push(box,el('p',`Rough gas cost per day, about €${days.reduce((a,x)=>a+x.eur,0).toFixed(2)} in total, with taxes`,'soft'),price);
+    days.forEach(x=>{const c=el('div');c.append(el('span',capital(fmt(Date.parse(x.d+'T12:00Z'),{weekday:'short'})),'soft'),el('b',L`€${num(x.eur,2)}`,x.eur===top&&top>Math.min(...days.map(y=>y.eur))+.05?'high':''),el('span',L`${deg(x.lo)} to ${deg(x.hi)}`));box.append(c)});
+    const head=o.need===null?T('No evening forecast'):T(['No heating needed','Maybe a little heating','Heating likely'][o.need])+' '+T(o.evening);
+    const cp=coolPlan(wx,now,hourOf,day);$('heath').textContent=cp?T('Keeping cool'):T('Heating');
+    const parts=[cp?el('p',L`Up to ${deg(cp.max)} ${T(cp.dayName)}`,'head high'):el('p',head,'head '+(['low','mid','high'][o.need]||''))];
+    if(cp)parts.push(el('p',L`Close blinds and windows from ${hm(cp.close)}. Open up from ${hm(cp.open)}`+`${cp.low==null?'':cp.low>=20?L`, though the night stays warm (${deg(cp.low)})`:L` to cool the flat (down to ${deg(cp.low)})`}.`));
+    else if(o.air)parts.push(el('p',`${o.need&&o.sunny&&o.air.temp>=15?L`Sunny and up to ${deg(o.air.temp)} ${T(o.dayName)}, so you may not need it by day. `:''}${L`Best time to air the flat: ${T(o.dayName)} around ${hm(o.air.t)} (${deg(o.air.temp)}).`}`));
+    parts.push(box,el('p',L`Rough gas cost per day, about €${num(days.reduce((a,x)=>a+x.eur,0),2)} in total, with taxes`,'soft'),price);
     $('gas').replaceChildren(...parts);
   }
   const B=CONFIG.bike,at=(d,t)=>wx.find(x=>day(x.t)===d&&hourOf(x.t)===parseInt(t));
   const rideDays=[...new Set(wx.map(x=>day(x.t)))].filter(d=>B.weekdays.includes(new Date(d+'T12:00Z').getUTCDay())&&!B.daysOff.includes(d))
-    .map(d=>({d,trips:[['Morning',B.there],['Afternoon',B.back]].map(([t,c])=>({t,h:at(d,c)})).filter(x=>x.h&&x.h.t+H>now)})).filter(x=>x.trips.length).slice(0,3);
+    .map(d=>({d,trips:[['Morning',B.there],['Afternoon',B.back]].map(([t,c])=>({t:T(t),h:at(d,c)})).filter(x=>x.h&&x.h.t+H>now)})).filter(x=>x.trips.length).slice(0,3);
   $('bike').replaceChildren(...rideDays.map(({d,trips})=>{
     const b=el('div'),cs=trips.map(({h})=>rideCheck(h,wx.filter(x=>x.t<h.t&&x.t>=h.t-3*H))),lv=Math.max(...cs.map(c=>c.level)),k=['low','mid','high'][lv];
-    b.append(el('span',d===today?'Today':d===tom?'Tomorrow':fmt(Date.parse(d+'T12:00Z'),{weekday:'long'}),'soft'),el('b',['Hop on!','Ride with care','Leave the bike at home'][lv],k));
-    trips.forEach(({t,h},i)=>{const p=el('span',`${t}: feels like ${Math.round(h.feels)}°, wind ${Math.round(h.wind)} km/h`);b.append(p);if(cs[i].why.length)b.append(el('span',cs[i].why.join(', ').replace(/^./,c=>c.toUpperCase()),['low','mid','high'][cs[i].level]))});
-    const w=whatToWear(trips.map(x=>x.h)).join(', ');b.append(el('span',w[0].toUpperCase()+w.slice(1),'soft'));return b}));
-  if(!rideDays.length)$('bike').replaceChildren(el('p',wx.length?'No rides in the forecast':'Waiting for the forecast','soft'));
-  const when=t=>`${day(t)===today?'today':day(t)===tom?'tomorrow':fmt(t,{weekday:'long'})} ${hm(t)}`;
+    b.append(el('span',d===today?T('Today'):d===tom?T('Tomorrow'):capital(fmt(Date.parse(d+'T12:00Z'),{weekday:'long'})),'soft'),el('b',T(['Hop on!','Ride with care','Leave the bike at home'][lv]),k));
+    trips.forEach(({t,h},i)=>{const p=el('span',L`${t}: feels like ${Math.round(h.feels)}°, wind ${Math.round(h.wind)} km/h`);b.append(p);if(cs[i].why.length)b.append(el('span',capital(cs[i].why.map(x=>{const n=x.match(/^gusts of (\d+)/);return n?T('gusts of {0} km/h',n[1]):T(x)}).join(', ')),['low','mid','high'][cs[i].level]))});
+    const w=whatToWear(trips.map(x=>x.h)).map(x=>T(x)).join(', ');b.append(el('span',w[0].toUpperCase()+w.slice(1),'soft'));return b}));
+  if(!rideDays.length)$('bike').replaceChildren(el('p',wx.length?T('No rides in the forecast'):T('Waiting for the forecast'),'soft'));
+  const when=t=>`${day(t)===today?T('today'):day(t)===tom?T('tomorrow'):fmt(t,{weekday:'long'})} ${hm(t)}`;
   $('alerts').replaceChildren(...(official?official.filter(w=>w.to>now):headsUps(wx,now)).slice(0,3).map(w=>el('p',
-    `${official?`${w.level[0].toUpperCase()+w.level.slice(1)} warning, ${w.kind.toLowerCase()}`:`Heads-up: ${w.text.toLowerCase()}`}: ${w.from<=now?'now':'from '+when(w.from)} until ${when(w.to)}.${official&&w.text?' '+w.text.split(/\.\s/)[0].replace(/\.$/,'')+'.':''}`,w.level)));
+    T('{0}: {1} until {2}.',official?T(capital(w.level)+' warning, {0}',T(w.kind.toLowerCase())):T('Heads-up: {0}',T(w.text.toLowerCase())),w.from<=now?T('now'):L`from ${when(w.from)}`,when(w.to))+(official&&w.text?' '+officialText(w.text.split(/\.\s/)[0].replace(/\.$/,''))+'.':''),w.level)));
   const as=[...new Set(air.map(x=>day(x.t)))].filter(d=>d>=today&&(d>today||hourOf(now)<20)).slice(0,3).map(d=>({d,...allergyDay(air.filter(x=>day(x.t)===d),CONFIG.allergies)}));
-  if(!as.length)$('allergy').replaceChildren(el('p','Pollen forecast unavailable','soft'));
-  else{const a=as[0],names=['None','Low','Moderate','High'],ks=['low','low','mid','high'],nm=a.d===today?'today':'tomorrow',ps=[el('p',(a.level?names[a.level]+' pollen ':'No tracked pollen ')+nm,'head '+ks[a.level])];
-    if(a.found.length)ps.push(el('p',a.found.map(f=>`${f.k[0].toUpperCase()+f.k.slice(1)}: ${names[f.level].toLowerCase()}`).join(', ')));
-    if(a.level>1)ps.push(el('p','Dry clothes indoors and keep windows shut by day'));
-    ps.push(el('p',`Air quality: ${a.aqi<=20?'good':a.aqi<=40?'fair':a.aqi<=60?'moderate':a.aqi<=80?'poor':'very poor'}${a.dust>=50?', with Saharan dust':''}`,a.aqi>60?'high':''));
-    if(as.length>1)ps.push(el('p','Next: '+as.slice(1).map(x=>`${fmt(Date.parse(x.d+'T12:00Z'),{weekday:'short'})} ${names[x.level].toLowerCase()}`).join(', ')));
-    const miss=missingNow(+today.slice(5,7));if(miss.length)ps.push(el('p',`In season but not in this forecast: ${miss.join(', ').toLowerCase()}`,'soft'));
+  if(!as.length)$('allergy').replaceChildren(el('p',T('Pollen forecast unavailable'),'soft'));
+  else{const a=as[0],names=['None','Low','Moderate','High'],ks=['low','low','mid','high'],nm=T(a.d===today?'today':'tomorrow'),ps=[el('p',T(a.level?names[a.level]+' pollen {0}':'No tracked pollen {0}',nm),'head '+ks[a.level])];
+    if(a.found.length)ps.push(el('p',a.found.map(f=>`${T(capital(f.k))}: ${T(names[f.level].toLowerCase())}`).join(', ')));
+    if(a.level>1)ps.push(el('p',T('Dry clothes indoors and keep windows shut by day')));
+    ps.push(el('p',`${T('Air quality: '+(a.aqi<=20?'good':a.aqi<=40?'fair':a.aqi<=60?'moderate':a.aqi<=80?'poor':'very poor'))}${a.dust>=50?T(', with Saharan dust'):''}`,a.aqi>60?'high':''));
+    if(as.length>1)ps.push(el('p',T('Next: {0}',as.slice(1).map(x=>`${fmt(Date.parse(x.d+'T12:00Z'),{weekday:'short'})} ${T(names[x.level].toLowerCase())}`).join(', '))));
+    const miss=missingNow(+today.slice(5,7));if(miss.length)ps.push(el('p',L`In season but not in this forecast: ${miss.map(x=>T(x)).join(', ').toLowerCase()}`,'soft'));
     $('allergy').replaceChildren(...ps)}
-  $('status').textContent=(official?'':'Official warnings unavailable, using the forecast instead. ')+(failed?'Could not refresh prices, showing the last saved ones. ':'')+(updated?`Prices updated ${fmt(updated,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}. `:'')+'Sources: Red Eléctrica, BOE, Open-Meteo, Copernicus (pollen)'+(official?', AEMET via MeteoAlarm':'')+'. Appliance, drying, heating and cooling figures are estimates.';
+  $('status').textContent=(official?'':T('Official warnings unavailable, using the forecast instead. '))+(failed?T('Could not refresh prices, showing the last saved ones. '):'')+(updated?L`Prices updated ${fmt(updated,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}. `:'')+T('Sources: Red Eléctrica, BOE, Open-Meteo, Copernicus (pollen)')+(official?T(', AEMET via MeteoAlarm'):'')+T('. Appliance, drying, heating and cooling figures are estimates.');
 }
 const tick=()=>{const hr=hourOf(Date.now()),look=location.hash.slice(1).split('-').filter(Boolean); // e.g. #day-rain-windy to preview
   const cls=(look.includes('day')?false:look.includes('night')||hr>=20||hr<7)?'night':'',sky=look.filter(x=>x!=='day'&&x!=='night');
-  document.body.className=cls;$('scene').setAttribute('class',(sky.length?sky:scene).join(' '));const n=Date.now();$('clock').textContent=hm(n);$('date').textContent=fmt(n,{weekday:'long',day:'numeric',month:'long'})};
+  document.body.className=cls;$('scene').setAttribute('class',(sky.length?sky:scene).join(' '));const n=Date.now();$('clock').textContent=hm(n);$('date').textContent=capital(fmt(n,{weekday:'long',day:'numeric',month:'long'}))};
+document.querySelectorAll('[data-t]').forEach(e=>e.dataset.t=e.textContent);
+function setLang(l){lang=l;document.documentElement.lang=l;document.title=T('Home dashboard');
+  document.querySelectorAll('[data-t]').forEach(e=>{if(e.dataset.t)e.textContent=T(e.dataset.t)});$('lang').textContent=l==='ca'?'English':'Català'}
+const asked=new URLSearchParams(location.search).get('lang');
+setLang(['en','ca'].find(l=>l===asked)||(store.get('lang')==='ca'?'ca':store.get('lang')?'en':CONFIG.language));
+$('lang').onclick=()=>{setLang(lang==='ca'?'en':'ca');store.set('lang',lang);tick();draw();loadWeather()};
 fillSky($('scene'));
 $('place').textContent=CONFIG.place.name;
 tick();draw();loadPrices();loadWeather();loadAir();loadWarnings();

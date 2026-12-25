@@ -1,5 +1,7 @@
 // Everything you'll want to change lives here. null = "not known yet".
 const CONFIG = {
+  language: "en",            // "en" or "ca" until someone uses the button
+
   place: { name: "Igualada", lat: 41.58, lon: 1.62,
     warningZone: "ES180" },   // Prelitoral de Barcelona, AEMET's warning zone for Igualada
 
