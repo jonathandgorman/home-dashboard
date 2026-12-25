@@ -267,8 +267,8 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.title=T('Hom
 const asked=new URLSearchParams(location.search).get('lang');
 setLang(['en','ca'].find(l=>l===asked)||(store.get('lang')==='ca'?'ca':store.get('lang')?'en':CONFIG.language));
 $('lang').onclick=()=>{setLang(lang==='ca'?'en':'ca');store.set('lang',lang);tick();draw();loadWeather()};
-fillSky($('scene'));
-livenScene($('scene'),()=>document.body.className!=='night'&&!/rain|snow|storm/.test($('scene').getAttribute('class')),()=>document.body.className==='night');
+try{fillSky($('scene'));
+livenScene($('scene'),()=>document.body.className!=='night'&&!/rain|snow|storm/.test($('scene').getAttribute('class')),()=>document.body.className==='night');}catch(e){console.error('The picture failed, carrying on without it',e)}
 $('place').textContent=CONFIG.place.name;
 tick();draw();loadPrices();loadWeather();loadAir();loadWarnings();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();loadPrices();loadWeather();loadAir();loadWarnings()}});
