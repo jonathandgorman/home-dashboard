@@ -36,7 +36,7 @@ const CATALAN = {
   'Sunny and up to {0} {1}, so you may not need it by day. ': 'Sol i fins a {0} {1}: de dia potser no caldrà. ',
   'Best time to air the flat: {0} around {1} ({2}).': 'Millor hora per ventilar: {0} cap a les {1} ({2}).',
   'Rough gas cost per day, about €{0} in total, with taxes': 'Cost aproximat del gas per dia, uns {0} € en total, amb impostos',
-  'Morning': 'Matí', 'Afternoon': 'Tarda', 'Hop on!': 'Som-hi!', 'Ride with care': 'Amb compte', 'Leave the bike at home': 'Deixa la bici a casa',
+  'Hop on!': 'Som-hi!', 'Ride with care': 'Amb compte', 'Leave the bike at home': 'Deixa la bici a casa',
   '{0}: feels like {1}°, wind {2} km/h': '{0}: sensació de {1}°, vent {2} km/h', 'No rides in the forecast': 'Cap trajecte a la previsió',
   'thunderstorm': 'tempesta', 'snow': 'neu', 'icy roads likely': 'gel probable a la calçada', 'possible ice': 'possible gel',
   'heavy rain': 'pluja forta', 'rain likely': 'pluja probable', 'wet roads': 'calçada mullada', 'gusts of {0} km/h': 'ratxes de {0} km/h', 'fog': 'boira',

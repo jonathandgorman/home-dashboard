@@ -33,7 +33,7 @@ const CONFIG = {
   },
 
   bike: {
-    there: "09:00",          // rough hours only: this file is public
+    there: "09:00",         
     back: "17:00",
     weekdays: [1, 2, 3, 4, 5], // Monday to Friday
     daysOff: [],             // e.g. ["2027-01-06"]

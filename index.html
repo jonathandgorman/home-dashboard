@@ -192,7 +192,7 @@ function draw(){
   }
   const B=CONFIG.bike,at=(d,t)=>wx.find(x=>day(x.t)===d&&hourOf(x.t)===parseInt(t));
   const rideDays=[...new Set(wx.map(x=>day(x.t)))].filter(d=>B.weekdays.includes(new Date(d+'T12:00Z').getUTCDay())&&!B.daysOff.includes(d))
-    .map(d=>({d,trips:[['Morning',B.there],['Afternoon',B.back]].map(([t,c])=>({t:T(t),h:at(d,c)})).filter(x=>x.h&&x.h.t+H>now)})).filter(x=>x.trips.length).slice(0,3);
+    .map(d=>({d,trips:[B.there,B.back].map(t=>({t,h:at(d,t)})).filter(x=>x.h&&x.h.t+H>now)})).filter(x=>x.trips.length).slice(0,3);
   $('bike').replaceChildren(...rideDays.map(({d,trips})=>{
     const b=el('div'),cs=trips.map(({h})=>rideCheck(h,wx.filter(x=>x.t<h.t&&x.t>=h.t-3*H))),lv=Math.max(...cs.map(c=>c.level)),k=['low','mid','high'][lv];
     b.append(el('span',d===today?T('Today'):d===tom?T('Tomorrow'):capital(fmt(Date.parse(d+'T12:00Z'),{weekday:'long'})),'soft'),el('b',T(['Hop on!','Ride with care','Leave the bike at home'][lv]),k));
