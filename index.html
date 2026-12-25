@@ -41,7 +41,7 @@ main>section{background:var(--c1)}main>div{display:grid;gap:1rem}main>div>sectio
 header:has(#alerts p) #scene{height:3rem}#allergy p{line-height:1.3;margin-bottom:.3rem}#allergy .soft{font-size:.9rem}
 #lang{font:700 .95rem Nunito,sans-serif;color:var(--ink);background:var(--c2);border:0;border-radius:1rem;padding:.35rem .9rem;margin-left:.5rem;cursor:pointer}#lang:focus-visible{outline:3px solid var(--ink)}@media(max-width:899px){#lang{min-height:44px}}
 header{position:relative;padding-block:.8rem 0}#scene{flex:1 1 20rem;height:6.6rem;align-self:end;display:block}
-.scarf,.clouds,.drops,.flakes,.mist,.bolt{display:none}.cold .scarf,.cloudy .clouds,.partly .clouds,.rain .drops,.snow .flakes,.fog .mist,.storm .bolt{display:inline}
+.clouds,.drops,.flakes,.mist,.bolt{display:none}.cloudy .clouds,.partly .clouds,.rain .drops,.snow .flakes,.fog .mist,.storm .bolt{display:inline}
 .partly .clouds path:not(.c1){display:none}.cloudy .sun{opacity:.45}#scene.snow{--hill:#f4faff}.night #scene.snow{--hill:#b9c6e6}
 .drops path,.flakes circle{animation:fall linear infinite}@keyframes fall{to{transform:translateY(135px)}}
 .bolt{animation:flash 4s steps(1) infinite}@keyframes flash{0%,100%{opacity:1}55%{opacity:.15}60%{opacity:1}65%{opacity:.15}72%{opacity:1}}
@@ -60,7 +60,6 @@ header{position:relative;padding-block:.8rem 0}#scene{flex:1 1 20rem;height:6.6r
 <path d="M426 44Q520 60 620 44M620 40v56" fill="none" stroke="#6b4a35" stroke-width="3"/>
 <g><path class="wash" d="M448 48l10 2h8l10-1l8 9l-7 6l-3-3v20h-24v-20l-3 3l-7-6z" fill="#ff7a59"/><path class="wash" d="M498 52h22v32h-8l-3-20l-3 20h-8z" fill="#3b62b3"/><path class="wash" d="M534 52h30v24h-30z" fill="#ffd34d"/><path class="wash" d="M578 50h9v16l7 5q-2 6-8 4l-8-6z" fill="#fff"/><path class="wash" d="M597 48h9v16l7 5q-2 6-8 4l-8-6z" fill="#fff"/></g>
 <g fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="700" cy="84" r="16"/><circle cx="752" cy="84" r="16"/><path d="M700 84l14-26h27l-19 26h-22M722 84l-10-32M706 52h12M752 84l-13-34h9" stroke="#e23f2b"/></g>
-<g class="scarf"><path d="M733 52h13v8h-13z" fill="#7b4fc9"/><path d="M745 53q12-5 20 1t16 0v8q-9 5-17 0t-19 0z" fill="#9468e0"/></g>
 <g class="clouds" fill="var(--cloud)"><path class="c1" d="M108 62a13 13 0 0 1 4-25a20 20 0 0 1 38-4a15 15 0 0 1 14 29z"/><path d="M262 42a10 10 0 0 1 3-20a16 16 0 0 1 30-3a12 12 0 0 1 11 23z"/><path d="M500 34a10 10 0 0 1 3-20a16 16 0 0 1 30-3a12 12 0 0 1 11 23z"/><path d="M806 46a12 12 0 0 1 4-23a18 18 0 0 1 35-4a14 14 0 0 1 12 27z"/></g>
 <path class="bolt" d="M835 44l-13 22h9l-6 20l19-26h-10l8-16z" fill="#ffd21f"/>
 <g class="drops" stroke="var(--drop)" stroke-width="2.5" stroke-linecap="round"></g><g class="flakes" fill="#fff" stroke="var(--drop)" stroke-width=".6"></g>

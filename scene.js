@@ -9,7 +9,6 @@ function sceneFor(c) {
   if (code >= 95) out.push('storm');
   if (c.wind_speed_10m >= 25 || c.wind_gusts_10m >= 45) out.push('windy');
   else if (c.wind_speed_10m >= 12) out.push('breezy');
-  if (c.apparent_temperature <= 8) out.push('cold');
   return out;
 }
 // Rain and snow are drawn once, then shown or hidden by those classes
