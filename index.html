@@ -38,7 +38,7 @@ main>section{background:var(--c1)}main>div{display:grid;gap:1rem}#pair{display:g
 .bars i{border-radius:.45rem .45rem 0 0}.meter i{border-radius:1rem}
 #alerts{order:4;flex:1 0 100%;display:grid;gap:.4rem;padding-bottom:.6rem}#alerts:empty{display:none}
 #alerts p{border-radius:1rem;padding:.45rem 1.1rem;color:#23304a;font-weight:700}#alerts .yellow{background:#ffd21f}#alerts .orange{background:#ff9a3d}#alerts .red{background:#c4231a;color:#fff}
-header:has(#alerts p) #scene{height:3rem}#allergy p,#air p{line-height:1.3;margin-bottom:.3rem}#allergy .soft,#air p.soft{font-size:.9rem}.parts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.5rem;margin:.1rem 0 .4rem}.parts span,.parts b{display:block;line-height:1.25}.parts .soft{font-size:.9rem}
+header:has(#alerts p) #scene{height:3rem}#allergy p,#air p{line-height:1.3;margin-bottom:.3rem}#allergy .soft,#air p.soft{font-size:.9rem}.parts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.5rem;margin:.1rem 0 .4rem}.parts span,.parts b{display:block;line-height:1.25}.parts .soft{font-size:.9rem}.scale{display:flex;gap:4px;margin:.45rem 0 .4rem}.scale i{flex:1;height:.6rem;border-radius:1rem;opacity:.35}.scale .on{opacity:1;outline:2.5px solid var(--ink);outline-offset:1px}#air p b{color:var(--ink)}
 #lang{font:700 .95rem Nunito,sans-serif;color:var(--ink);background:var(--c2);border:0;border-radius:1rem;padding:.35rem .9rem;margin-left:.5rem;cursor:pointer}#lang:focus-visible{outline:3px solid var(--ink)}@media(max-width:899px){#lang{min-height:44px}}
 header{position:relative;padding-block:.8rem 0}#scene{flex:1 1 20rem;height:6.6rem;align-self:end;display:block}
 .clouds,.drops,.flakes,.mist,.bolt{display:none}.cloudy .clouds,.partly .clouds,.rain .drops,.snow .flakes,.fog .mist,.storm .bolt{display:inline}
@@ -213,6 +213,10 @@ function draw(){
     $('allergy').replaceChildren(...ps);
     const qs=[];if(cur?.aqi!=null){
       qs.push(el('p',capital(T('{0} now',T(AIR_NAMES[airBand(cur.aqi)])))+(cur.dust>=50?T(', with Saharan dust'):''),'head '+tone(cur.aqi)));
+      const lv=airBand(cur.aqi),sc=el('div',null,'scale'),nl=el('p',null,'soft');sc.setAttribute('aria-hidden','true');
+      AIR_NAMES.forEach((n,i)=>{const b=el('i',null,i===lv?'on':'');b.style.background=['#2fbf7f','#a5cf3f','#ffc928','#ff8f3d','#e8432e','#8f2d7c'][i];sc.append(b);
+        nl.append(i?' · ':'',el(i===lv?'b':'span',i?T(n):capital(T(n))))});
+      qs.push(sc,nl);
       const g=el('div',null,'parts');AIR_PARTS.forEach(([n,k])=>{if(cur[k]==null)return;const d=el('div');d.append(el('span',T(n),'soft'),el('b',capital(T(AIR_NAMES[airBand(cur[k])])),tone(cur[k])));g.append(d)});qs.push(g);
       if(cur.aqi>60)qs.push(el('p',T('Poor air: keep windows shut and take it easy outside')));
       const sw=airSwing(air.filter(x=>day(x.t)===a.d&&x.t+H>now),hourOf);
