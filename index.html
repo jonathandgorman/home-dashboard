@@ -273,6 +273,15 @@ $('place').textContent=CONFIG.place.name;
 tick();draw();loadPrices();loadWeather();loadAir();loadWarnings();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();loadPrices();loadWeather();loadAir();loadWarnings()}});
 addEventListener('resize',fit);document.fonts?.ready.then(fit);
+// Pages left open (like the TV) reload themselves when a new version is published
+const VERSION='dev';
+async function checkVersion(){
+  if(VERSION==='dev')return;
+  try{const v=(await(await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();
+    if(/^[0-9a-f]{8}$/.test(v)&&v!==VERSION&&sessionStorage.getItem('tried')!==v){sessionStorage.setItem('tried',v);location.reload()}}catch{}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()});
+setInterval(checkVersion,10*6e4);setTimeout(checkVersion,5000);
 setInterval(tick,1000);setInterval(draw,6e4);setInterval(loadPrices,15*6e4);setInterval(loadWeather,30*6e4);setInterval(loadAir,60*6e4);setInterval(loadWarnings,10*6e4);
 }
 </script></body></html>
