@@ -38,7 +38,7 @@ main>section{background:var(--c1)}main>div{display:grid;gap:1rem}#pair{display:g
 .bars i{border-radius:.45rem .45rem 0 0}.meter i{border-radius:1rem}
 #alerts{order:4;flex:1 0 100%;display:grid;gap:.4rem;padding-bottom:.6rem}#alerts:empty{display:none}
 #alerts p{border-radius:1rem;padding:.45rem 1.1rem;color:#23304a;font-weight:700}#alerts .yellow{background:#ffd21f}#alerts .orange{background:#ff9a3d}#alerts .red{background:#c4231a;color:#fff}
-header:has(#alerts p) #scene{height:3rem}#allergy p,#air p{line-height:1.3;margin-bottom:.3rem}#allergy .soft{font-size:.9rem}.parts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.5rem;margin:.1rem 0 .4rem}.parts span,.parts b{display:block;line-height:1.25}.parts .soft{font-size:.9rem}
+header:has(#alerts p) #scene{height:3rem}#allergy p,#air p{line-height:1.3;margin-bottom:.3rem}#allergy .soft,#air p.soft{font-size:.9rem}.parts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.5rem;margin:.1rem 0 .4rem}.parts span,.parts b{display:block;line-height:1.25}.parts .soft{font-size:.9rem}
 #lang{font:700 .95rem Nunito,sans-serif;color:var(--ink);background:var(--c2);border:0;border-radius:1rem;padding:.35rem .9rem;margin-left:.5rem;cursor:pointer}#lang:focus-visible{outline:3px solid var(--ink)}@media(max-width:899px){#lang{min-height:44px}}
 header{position:relative;padding-block:.8rem 0}#scene{flex:1 1 20rem;height:6.6rem;align-self:end;display:block}
 .clouds,.drops,.flakes,.mist,.bolt{display:none}.cloudy .clouds,.partly .clouds,.rain .drops,.snow .flakes,.fog .mist,.storm .bolt{display:inline}
@@ -217,9 +217,10 @@ function draw(){
       if(cur.aqi>60)qs.push(el('p',T('Poor air: keep windows shut and take it easy outside')));
       const sw=airSwing(air.filter(x=>day(x.t)===a.d&&x.t+H>now),hourOf);
       qs.push(el('p',sw?L`Cleanest ${nm} around ${hm(sw.best.t)}, worst ${hm(sw.worst.t)}`:L`Much the same all day ${nm}`));
+      qs.push(el('p',L`Copernicus forecast for the ${CONFIG.place.name} area, not a local sensor`,'soft'));
     }
     $('air').replaceChildren(...(qs.length?qs:[el('p',T('Air quality unavailable'),'soft')]))}
-  $('status').textContent=(official?'':T('Official warnings unavailable, using the forecast instead. '))+(failed?T('Could not refresh prices, showing the last saved ones. '):'')+(updated?L`Prices updated ${fmt(updated,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}. `:'')+T('Sources: Red Eléctrica, BOE, Open-Meteo, Copernicus (pollen)')+(official?T(', AEMET via MeteoAlarm'):'')+T('. Appliance, drying, heating and cooling figures are estimates.');
+  $('status').textContent=(official?'':T('Official warnings unavailable, using the forecast instead. '))+(failed?T('Could not refresh prices, showing the last saved ones. '):'')+(updated?L`Prices updated ${fmt(updated,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}. `:'')+T('Sources: Red Eléctrica, BOE, Open-Meteo, Copernicus (air, pollen)')+(official?T(', AEMET via MeteoAlarm'):'')+T('. Appliance, drying, heating and cooling figures are estimates.');
   fit();
 }
 // On a TV or laptop, shrink the text a little if the page would run off the bottom

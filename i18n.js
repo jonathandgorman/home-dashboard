@@ -1,7 +1,7 @@
 // Text is written in English in the code; other languages map from that. {0}, {1}... are filled in.
 const CATALAN = {
   'Electricity now': 'Electricitat ara', 'When to switch on': 'Quan posar-ho en marxa', 'Biking': 'Bicicleta', 'Heating': 'Calefacció',
-  'Keeping cool': 'Contra la calor', 'Drying clothes outside': 'Estendre la roba a fora', 'Allergies': 'Al·lèrgies', 'Air quality': 'Qualitat de l’aire', 'Air quality unavailable': 'Qualitat de l’aire no disponible',
+  'Keeping cool': 'Contra la calor', 'Drying clothes outside': 'Estendre la roba a fora', 'Allergies': 'Al·lèrgies', 'Air quality': 'Qualitat de l’aire', 'Copernicus forecast for the {0} area, not a local sensor': 'Previsió de Copernicus per a la zona d’{0}, no és un sensor local', 'Air quality unavailable': 'Qualitat de l’aire no disponible',
   'Loading weather': 'Carregant el temps', 'Loading prices': 'Carregant els preus', 'Home dashboard': 'Tauler de casa',
   '{0}° now. Tomorrow {1}° to {2}°, {3}% chance of rain': '{0}° ara. Demà de {1}° a {2}°, {3}% de probabilitat de pluja',
   'Weather unavailable': 'El temps no està disponible',
@@ -63,7 +63,7 @@ const CATALAN = {
   'Official warnings unavailable, using the forecast instead. ': 'Avisos oficials no disponibles: es fa servir la previsió. ',
   'Could not refresh prices, showing the last saved ones. ': 'No s’han pogut actualitzar els preus: es mostren els últims desats. ',
   'Prices updated {0}. ': 'Preus actualitzats: {0}. ', ', AEMET via MeteoAlarm': ', AEMET via MeteoAlarm',
-  'Sources: Red Eléctrica, BOE, Open-Meteo, Copernicus (pollen)': 'Fonts: Red Eléctrica, BOE, Open-Meteo, Copernicus (pol·len)',
+  'Sources: Red Eléctrica, BOE, Open-Meteo, Copernicus (air, pollen)': 'Fonts: Red Eléctrica, BOE, Open-Meteo, Copernicus (aire, pol·len)',
   '. Appliance, drying, heating and cooling figures are estimates.': '. Les xifres d’electrodomèstics, assecat, calefacció i calor són estimacions.',
 };
 // The official feed only comes in English and Spanish, so its usual phrases are translated here
