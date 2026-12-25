@@ -1,7 +1,7 @@
 // Text is written in English in the code; other languages map from that. {0}, {1}... are filled in.
 const CATALAN = {
   'Electricity now': 'Electricitat ara', 'When to switch on': 'Quan posar-ho en marxa', 'Biking': 'Bicicleta', 'Heating': 'Calefacció',
-  'Keeping cool': 'Contra la calor', 'Drying clothes outside': 'Estendre la roba a fora', 'Allergies': 'Al·lèrgies',
+  'Keeping cool': 'Contra la calor', 'Drying clothes outside': 'Estendre la roba a fora', 'Allergies': 'Al·lèrgies', 'Air quality': 'Qualitat de l’aire', 'Air quality unavailable': 'Qualitat de l’aire no disponible',
   'Loading weather': 'Carregant el temps', 'Loading prices': 'Carregant els preus', 'Home dashboard': 'Tauler de casa',
   '{0}° now. Tomorrow {1}° to {2}°, {3}% chance of rain': '{0}° ara. Demà de {1}° a {2}°, {3}% de probabilitat de pluja',
   'Weather unavailable': 'El temps no està disponible',
@@ -54,9 +54,11 @@ const CATALAN = {
   'none': 'cap', 'low': 'baix', 'moderate': 'moderat', 'high': 'alt',
   'Grass': 'Gramínies', 'Olive': 'Olivera', 'Birch': 'Bedoll', 'Alder': 'Vern', 'Mugwort': 'Artemísia', 'Ragweed': 'Ambròsia',
   'Cypress': 'Xiprer', 'Plane tree': 'Plàtan', 'Pellitory': 'Parietària',
-  'Dry clothes indoors and keep windows shut by day': 'Estén la roba a dins i tanca les finestres de dia',
-  'Air quality: good': 'Qualitat de l’aire: bona', 'Air quality: fair': 'Qualitat de l’aire: acceptable', 'Air quality: moderate': 'Qualitat de l’aire: moderada',
-  'Air quality: poor': 'Qualitat de l’aire: dolenta', 'Air quality: very poor': 'Qualitat de l’aire: molt dolenta', ', with Saharan dust': ', amb pols del Sàhara',
+  'Dry clothes inside, windows shut by day': 'Estén a dins i tanca finestres de dia',
+  '{0} now': '{0} ara', 'good': 'bo', 'fair': 'acceptable', 'poor': 'dolent', 'very poor': 'molt dolent', 'extremely poor': 'pèssim',
+  'Fine dust': 'Pols fina', 'Dust': 'Pols', 'Traffic': 'Trànsit', 'Ozone': 'Ozó', 'poor air': 'aire dolent',
+  'Cleanest {0} around {1}, worst {2}': 'Més net {0} cap a les {1}, pitjor {2}', 'Much the same all day {0}': 'Semblant tot el dia {0}',
+  'Poor air: keep windows shut and take it easy outside': 'Aire dolent: tanca les finestres i no facis esforços a fora', ', with Saharan dust': ', amb pols del Sàhara',
   'Next: {0}': 'Després: {0}', 'In season but not in this forecast: {0}': 'En temporada però fora d’aquesta previsió: {0}',
   'Official warnings unavailable, using the forecast instead. ': 'Avisos oficials no disponibles: es fa servir la previsió. ',
   'Could not refresh prices, showing the last saved ones. ': 'No s’han pogut actualitzar els preus: es mostren els últims desats. ',

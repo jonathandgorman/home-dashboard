@@ -13,6 +13,7 @@ function rideCheck(h, before = []) {
   if (h.gust >= 60) avoid.push(`gusts of ${Math.round(h.gust)} km/h`);
   else if (h.gust >= 40) care.push(`gusts of ${Math.round(h.gust)} km/h`);
   if (has(h, [45, 48])) care.push('fog');
+  if (h.aqi > 60) care.push('poor air');
   return { level: avoid.length ? 2 : care.length ? 1 : 0, why: [...avoid, ...care] };
 }
 // What to wear and bring for the day's rides, going by the coldest "feels like" plus rain, wind, sun and dark

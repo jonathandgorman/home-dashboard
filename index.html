@@ -4,9 +4,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#8fd6f5;--ink:#23304a;--soft:#4d5a73;--low:#0a7350;--mid:#8f5600;--high:#c4321a;--line:#23304a26;
---c1:#ffe07a;--c2:#fff;--c3:#c9f2d0;--c4:#ffd3bd;--c5:#eaf8ff;--c6:#e6dcff;--hill:#6fbf73;--rock:#5fa3bd;--sun:#ffc928;--wall:#fff;--cloud:#fff;--drop:#2f74b8}
+--c1:#ffe07a;--c2:#fff;--c3:#c9f2d0;--c4:#ffd3bd;--c5:#eaf8ff;--c6:#e6dcff;--c7:#c5ecf2;--hill:#6fbf73;--rock:#5fa3bd;--sun:#ffc928;--wall:#fff;--cloud:#fff;--drop:#2f74b8}
 .night{--bg:#1d2b57;--ink:#fff6e3;--soft:#c3cbe6;--low:#86ecb8;--mid:#ffd67d;--high:#ff9d85;--line:#ffffff2b;
---c1:#4a3f6e;--c2:#2a3a6e;--c3:#1f5560;--c4:#663f5c;--c5:#2f4a80;--c6:#4b3b7c;--hill:#2c5c5a;--rock:#34477f;--sun:#fff1c2;--wall:#d9cfe8;--cloud:#8e9bc9;--drop:#a9c8ff}
+--c1:#4a3f6e;--c2:#2a3a6e;--c3:#1f5560;--c4:#663f5c;--c5:#2f4a80;--c6:#4b3b7c;--c7:#265a78;--hill:#2c5c5a;--rock:#34477f;--sun:#fff1c2;--wall:#d9cfe8;--cloud:#8e9bc9;--drop:#a9c8ff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Nunito,"Avenir Next","Segoe UI",sans-serif;font-weight:500;font-variant-numeric:tabular-nums}
 header,main{padding:1.2rem max(1.2rem,2.5vw)}
@@ -29,16 +29,16 @@ li b{text-align:right;font-weight:600}
 .head{font-size:1.4rem;font-weight:600;line-height:1.2;margin-bottom:.2rem}.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin:.5rem 0 .2rem}.week span,.week b{display:block;line-height:1.3}.week span{font-size:.9rem}#gas .soft{font-size:.9rem}
 #status{font-size:.85rem;padding:.6rem max(1.2rem,2.5vw);color:var(--soft)}
 @media(min-width:900px){html{font-size:min(1.02vw,1.72vh)}body{font-size:1rem;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto auto}
-main{padding-block:0;grid-template-columns:3fr 7fr;align-items:center;gap:3rem}#lower{grid-template-columns:3fr 4.6fr 2.3fr;gap:3rem}#outlook{grid-template-columns:repeat(5,minmax(0,1fr))}#bike{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}.day{margin-bottom:.7rem}.bars{height:5.6rem}body:has(#alerts p) .bars{height:4.6rem}}
+main{padding-block:0;grid-template-columns:3fr 7fr;align-items:center;gap:3rem}#lower{grid-template-columns:3fr 4.6fr 2.3fr;gap:3rem}#outlook{grid-template-columns:repeat(5,minmax(0,1fr))}#pair{grid-template-columns:2.45fr 1fr}#bike{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}.day{margin-bottom:.7rem}.bars{height:5.2rem}body:has(#alerts p) .bars{height:4.6rem}}
 h1,h2,b,.head,#clock,#price,#verdict{font-weight:900!important}
-main>section,main>div>section,#lower>section{border-radius:1.4rem;padding:1rem 1.3rem;background:var(--c2)}
-main>section{background:var(--c1)}main>div{display:grid;gap:1rem}main>div>section:last-child{background:var(--c3)}
+main>section,main>div>section,#pair>section,#lower>section{border-radius:1.4rem;padding:1rem 1.3rem;background:var(--c2)}
+main>section{background:var(--c1)}main>div{display:grid;gap:1rem}#pair{display:grid;gap:1rem}#pair>section{background:var(--c3)}#pair>section:last-child{background:var(--c7)}
 #lower>section{background:var(--c4)}#lower>section:nth-child(2){background:var(--c5)}#lower>section:last-child{background:var(--c6)}
 #runs li:last-child{border:0}body:not(.night) :is(.bars,.meter) .low{color:#2fbf7f}body:not(.night) :is(.bars,.meter) .mid{color:#ffb52e}body:not(.night) :is(.bars,.meter) .high{color:#ff6b4a}
 .bars i{border-radius:.45rem .45rem 0 0}.meter i{border-radius:1rem}
 #alerts{order:4;flex:1 0 100%;display:grid;gap:.4rem;padding-bottom:.6rem}#alerts:empty{display:none}
 #alerts p{border-radius:1rem;padding:.45rem 1.1rem;color:#23304a;font-weight:700}#alerts .yellow{background:#ffd21f}#alerts .orange{background:#ff9a3d}#alerts .red{background:#c4231a;color:#fff}
-header:has(#alerts p) #scene{height:3rem}#allergy p{line-height:1.3;margin-bottom:.3rem}#allergy .soft{font-size:.9rem}
+header:has(#alerts p) #scene{height:3rem}#allergy p,#air p{line-height:1.3;margin-bottom:.3rem}#allergy .soft{font-size:.9rem}.parts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.5rem;margin:.1rem 0 .4rem}.parts span,.parts b{display:block;line-height:1.25}.parts .soft{font-size:.9rem}
 #lang{font:700 .95rem Nunito,sans-serif;color:var(--ink);background:var(--c2);border:0;border-radius:1rem;padding:.35rem .9rem;margin-left:.5rem;cursor:pointer}#lang:focus-visible{outline:3px solid var(--ink)}@media(max-width:899px){#lang{min-height:44px}}
 header{position:relative;padding-block:.8rem 0}#scene{flex:1 1 20rem;height:6.6rem;align-self:end;display:block}
 .clouds,.drops,.flakes,.mist,.bolt{display:none}.cloudy .clouds,.partly .clouds,.rain .drops,.snow .flakes,.fog .mist,.storm .bolt{display:inline}
@@ -67,7 +67,7 @@ header{position:relative;padding-block:.8rem 0}#scene{flex:1 1 20rem;height:6.6r
 </svg><div><span id="clock"></span> <span class="soft" id="date"></span> <button id="lang" type="button"></button></div><div id="alerts" role="status"></div></header>
 <main>
 <section><h2 data-t>Electricity now</h2><p id="price">–</p><p id="verdict" data-t>Loading prices</p><p class="soft" id="range"></p><h2 data-t id="runh">When to switch on</h2><ul id="runs"></ul></section>
-<div><section id="days"></section><section><h2 data-t>Biking</h2><div id="bike"></div></section></div>
+<div><section id="days"></section><div id="pair"><section><h2 data-t>Biking</h2><div id="bike"></div></section><section><h2 data-t>Air quality</h2><div id="air"></div></section></div></div>
 </main>
 <div id="lower">
 <section><h2 data-t id="heath">Heating</h2><div id="gas"></div></section>
@@ -114,8 +114,8 @@ async function loadWeather(){
   }catch{$('weather').textContent=T('Weather unavailable')}
 }
 async function loadAir(){
-  try{const p=CONFIG.place,h=(await json(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.lat}&longitude=${p.lon}&hourly=${Object.keys(POLLEN).map(k=>k+'_pollen').join(',')},european_aqi,dust&timeformat=unixtime&timezone=Europe%2FMadrid&forecast_days=4`)).hourly;
-    air=h.time.map((t,i)=>({t:t*1000,aqi:h.european_aqi[i],dust:h.dust[i],...Object.fromEntries(Object.keys(POLLEN).map(k=>[k,h[k+'_pollen'][i]]))}));
+  try{const p=CONFIG.place,h=(await json(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.lat}&longitude=${p.lon}&hourly=${Object.keys(POLLEN).map(k=>k+'_pollen').join(',')},european_aqi,dust,${AIR_PARTS.map(([,k])=>'european_aqi_'+k).join(',')}&timeformat=unixtime&timezone=Europe%2FMadrid&forecast_days=4`)).hourly;
+    air=h.time.map((t,i)=>({t:t*1000,aqi:h.european_aqi[i],dust:h.dust[i],...Object.fromEntries(AIR_PARTS.map(([,k])=>[k,h['european_aqi_'+k][i]])),...Object.fromEntries(Object.keys(POLLEN).map(k=>[k,h[k+'_pollen'][i]]))}));
   }catch{air=[]}draw();
 }
 async function loadWarnings(){
@@ -192,7 +192,7 @@ function draw(){
   }
   const B=CONFIG.bike,at=(d,t)=>wx.find(x=>day(x.t)===d&&hourOf(x.t)===parseInt(t));
   const rideDays=[...new Set(wx.map(x=>day(x.t)))].filter(d=>B.weekdays.includes(new Date(d+'T12:00Z').getUTCDay())&&!B.daysOff.includes(d))
-    .map(d=>({d,trips:[B.there,B.back].map(t=>({t,h:at(d,t)})).filter(x=>x.h&&x.h.t+H>now)})).filter(x=>x.trips.length).slice(0,3);
+    .map(d=>({d,trips:[B.there,B.back].map(t=>{const h=at(d,t);return{t,h:h&&{...h,aqi:air.find(x=>x.t===h.t)?.aqi}}}).filter(x=>x.h&&x.h.t+H>now)})).filter(x=>x.trips.length).slice(0,3);
   $('bike').replaceChildren(...rideDays.map(({d,trips})=>{
     const b=el('div'),cs=trips.map(({h})=>rideCheck(h,wx.filter(x=>x.t<h.t&&x.t>=h.t-3*H))),lv=Math.max(...cs.map(c=>c.level)),k=['low','mid','high'][lv];
     b.append(el('span',d===today?T('Today'):d===tom?T('Tomorrow'):capital(fmt(Date.parse(d+'T12:00Z'),{weekday:'long'})),'soft'),el('b',T(['Hop on!','Ride with care','Leave the bike at home'][lv]),k));
@@ -203,15 +203,31 @@ function draw(){
   $('alerts').replaceChildren(...(official?official.filter(w=>w.to>now):headsUps(wx,now)).slice(0,3).map(w=>el('p',
     T('{0}: {1} until {2}.',official?T(capital(w.level)+' warning, {0}',T(w.kind.toLowerCase())):T('Heads-up: {0}',T(w.text.toLowerCase())),w.from<=now?T('now'):L`from ${when(w.from)}`,when(w.to))+(official&&w.text?' '+officialText(w.text.split(/\.\s/)[0].replace(/\.$/,''))+'.':''),w.level)));
   const as=[...new Set(air.map(x=>day(x.t)))].filter(d=>d>=today&&(d>today||hourOf(now)<20)).slice(0,3).map(d=>({d,...allergyDay(air.filter(x=>day(x.t)===d),CONFIG.allergies)}));
-  if(!as.length)$('allergy').replaceChildren(el('p',T('Pollen forecast unavailable'),'soft'));
+  if(!as.length)$('allergy').replaceChildren(el('p',T('Pollen forecast unavailable'),'soft')),$('air').replaceChildren(el('p',T('Air quality unavailable'),'soft'));
   else{const a=as[0],names=['None','Low','Moderate','High'],ks=['low','low','mid','high'],nm=T(a.d===today?'today':'tomorrow'),ps=[el('p',T(a.level?names[a.level]+' pollen {0}':'No tracked pollen {0}',nm),'head '+ks[a.level])];
     if(a.found.length)ps.push(el('p',a.found.map(f=>`${T(capital(f.k))}: ${T(names[f.level].toLowerCase())}`).join(', ')));
-    if(a.level>1)ps.push(el('p',T('Dry clothes indoors and keep windows shut by day')));
-    ps.push(el('p',`${T('Air quality: '+(a.aqi<=20?'good':a.aqi<=40?'fair':a.aqi<=60?'moderate':a.aqi<=80?'poor':'very poor'))}${a.dust>=50?T(', with Saharan dust'):''}`,a.aqi>60?'high':''));
+    if(a.level>1)ps.push(el('p',T('Dry clothes inside, windows shut by day')));
     if(as.length>1)ps.push(el('p',T('Next: {0}',as.slice(1).map(x=>`${fmt(Date.parse(x.d+'T12:00Z'),{weekday:'short'})} ${T(names[x.level].toLowerCase())}`).join(', '))));
     const miss=missingNow(+today.slice(5,7));if(miss.length)ps.push(el('p',L`In season but not in this forecast: ${miss.map(x=>T(x)).join(', ').toLowerCase()}`,'soft'));
-    $('allergy').replaceChildren(...ps)}
+    const cur=air.find(x=>now>=x.t&&now<x.t+H),tone=v=>['low','low','mid','high','high','high'][airBand(v)];
+    $('allergy').replaceChildren(...ps);
+    const qs=[];if(cur?.aqi!=null){
+      qs.push(el('p',capital(T('{0} now',T(AIR_NAMES[airBand(cur.aqi)])))+(cur.dust>=50?T(', with Saharan dust'):''),'head '+tone(cur.aqi)));
+      const g=el('div',null,'parts');AIR_PARTS.forEach(([n,k])=>{if(cur[k]==null)return;const d=el('div');d.append(el('span',T(n),'soft'),el('b',capital(T(AIR_NAMES[airBand(cur[k])])),tone(cur[k])));g.append(d)});qs.push(g);
+      if(cur.aqi>60)qs.push(el('p',T('Poor air: keep windows shut and take it easy outside')));
+      const sw=airSwing(air.filter(x=>day(x.t)===a.d&&x.t+H>now),hourOf);
+      qs.push(el('p',sw?L`Cleanest ${nm} around ${hm(sw.best.t)}, worst ${hm(sw.worst.t)}`:L`Much the same all day ${nm}`));
+    }
+    $('air').replaceChildren(...(qs.length?qs:[el('p',T('Air quality unavailable'),'soft')]))}
   $('status').textContent=(official?'':T('Official warnings unavailable, using the forecast instead. '))+(failed?T('Could not refresh prices, showing the last saved ones. '):'')+(updated?L`Prices updated ${fmt(updated,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}. `:'')+T('Sources: Red Eléctrica, BOE, Open-Meteo, Copernicus (pollen)')+(official?T(', AEMET via MeteoAlarm'):'')+T('. Appliance, drying, heating and cooling figures are estimates.');
+  fit();
+}
+// On a TV or laptop, shrink the text a little if the page would run off the bottom
+function fit(){
+  const root=document.documentElement;root.style.fontSize='';
+  if(innerWidth<900)return;
+  const base=parseFloat(getComputedStyle(root).fontSize);
+  for(let k=.98;k>=.84&&root.scrollHeight>innerHeight;k-=.02)root.style.fontSize=base*k+'px';
 }
 const tick=()=>{const hr=hourOf(Date.now()),look=location.hash.slice(1).split('-').filter(Boolean); // e.g. #day-rain-windy to preview
   const cls=(look.includes('day')?false:look.includes('night')||hr>=20||hr<7)?'night':'',sky=look.filter(x=>x!=='day'&&x!=='night');
@@ -226,6 +242,7 @@ fillSky($('scene'));
 $('place').textContent=CONFIG.place.name;
 tick();draw();loadPrices();loadWeather();loadAir();loadWarnings();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();loadPrices();loadWeather();loadAir();loadWarnings()}});
+addEventListener('resize',fit);document.fonts?.ready.then(fit);
 setInterval(tick,1000);setInterval(draw,6e4);setInterval(loadPrices,15*6e4);setInterval(loadWeather,30*6e4);setInterval(loadAir,60*6e4);setInterval(loadWarnings,10*6e4);
 }
 </script></body></html>
